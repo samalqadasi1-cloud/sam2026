@@ -1,0 +1,19 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+
+const DISCORD_TOKEN = 'ضع توكن البوت هنا';
+
+const client = new Client({
+    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent]
+});
+
+client.once('ready', () => {
+    console.log('✅ البوت متصل وجاهز للعمل!');
+});
+
+client.on('messageCreate', (message) => {
+    if (message.content === '!test') {
+        message.reply('🎉 البوت يعمل بنجاح!');
+    }
+});
+
+client.login(DISCORD_TOKEN);
